@@ -18,10 +18,14 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody AuthRequest.LoginDTO reqDTO) {
-
         String accessToken = authService.로그인(reqDTO);
-
         return Resp.ok(accessToken);
+    }
+
+    @PostMapping("/join")
+    public ResponseEntity<?> join(@RequestBody AuthRequest.JoinDTO reqDTO) {
+        var respDTO = authService.회원가입(reqDTO);
+        return Resp.ok(respDTO);
     }
 
     @GetMapping("/health")

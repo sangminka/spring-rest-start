@@ -59,7 +59,7 @@ public class User implements UserDetails {
 
         String[] roleList = roles.split(",");
         for (String role : roleList) {
-            as.add(() -> role);
+            as.add(() -> "ROLE_" + role);
         }
         return as;
     }

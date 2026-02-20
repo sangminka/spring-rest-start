@@ -9,6 +9,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import com.metacoding.springv2._core.filter.JwtAuthorizationFilter;
+import com.metacoding.springv2._core.util.RespFilter;
 
 @Configuration
 public class SecurityConfig {
@@ -22,6 +23,17 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
+        http.headers(headers -> headers
+                .frameOptions(frameOptions -> frameOptions.sameOrigin()));
+
+        http.cors(c -> c.disable());
+
+        http.exceptionHandling(ex -> ex
+                .authenticationEntryPoint(
+                        (request, response, authException) -> RespFilter.fail(response, 401, "로그인 후 이용해주세요"))
+                .accessDeniedHandler(
+                        (request, response, accessDeniedException) -> RespFilter.fail(response, 403, "권한이 없습니다")));
+
         http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
         // filter 등록
 
@@ -29,6 +41,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(authorize -> authorize
                 // 어떤주소에 무슨 설정을 할래
                 .requestMatchers("/api/**").authenticated() // api로 들어오는 모든 주소 인증 필요
+                .requestMatchers("/admin/**").hasAnyRole("ADMIN") // 권한이 어드민인 사람만 이동 할 수 있다.
                 .anyRequest().permitAll());
 
         // 폼 로그인 비활성화 (POST : x-www-form-urlencoded: username,password)

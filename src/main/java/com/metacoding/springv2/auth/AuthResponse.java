@@ -2,10 +2,24 @@ package com.metacoding.springv2.auth;
 
 import com.metacoding.springv2.user.User;
 
+import lombok.Getter;
+import lombok.Setter;
+
 public class AuthResponse {
-    public record DTO(Integer id, String username, String email, String roles) {
+
+    @Getter
+    @Setter
+    public static class DTO {
+        private Integer id;
+        private String username;
+        private String roles;
+
         public DTO(User user) {
-            this(user.getId(), user.getUsername(), user.getEmail(), user.getRoles());
+            this.id = user.getId();
+            this.username = user.getUsername();
+            this.roles = user.getRoles();
         }
+
     }
+
 }
