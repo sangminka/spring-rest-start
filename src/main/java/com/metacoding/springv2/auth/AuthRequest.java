@@ -19,4 +19,13 @@ public class AuthRequest {
         private String username;
         private String password;
     }
+
+    /**
+     * 유저네임 중복 체크를 위한 DTO
+     */
+    @Getter
+    @Setter
+    public static class UsernameCheckDTO {
+        private String username;
+    }
 }
